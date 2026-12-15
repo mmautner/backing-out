@@ -1,0 +1,107 @@
+/*HEAD*/
+<style>
+  /* Page colors come from maxmautner.com's tokens (site.css), so the dark-mode toggle works.
+     The street drawing keeps its own literal colors: it's a picture of asphalt either way. */
+  :root { --lane: #f3c623; --curb: #ff5a4c; }
+  html, body { overflow-x: clip; }
+  main.bo { max-width: 48rem; margin: 0 auto; padding: 0 20px 48px; font-family: var(--font-sans); color: var(--text-2);
+    font-size: 17px; line-height: 1.5; }
+  main.bo > header { margin-bottom: 22px; }
+  .bo h1 { font-family: var(--font-serif); font-weight: 600; color: var(--text); font-size: clamp(28px, 5vw, 42px);
+    line-height: 1.12; letter-spacing: -.015em; margin: 0 0 18px; text-wrap: balance; }
+  .bo p { margin: 0 0 12px; max-width: 60ch; }
+  .bo a { color: var(--accent); text-underline-offset: 2px; }
+  .bo :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  #scene { position: relative; }
+  #scene svg { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
+  #scene .car { transition: opacity .35s; }
+  .bo #play { position: absolute; right: 0; bottom: 0; min-width: 44px; min-height: 44px; padding: 0 14px; border: 0; background: none;
+    font: 600 13px var(--font-sans); color: #f3f2ee; cursor: pointer; }
+
+  #odds { margin: 20px 0 0; text-align: center; }
+  #odds b { display: block; font-family: var(--font-serif); font-weight: 600; color: var(--text); font-size: clamp(48px, 11vw, 72px);
+    line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+  #odds span { display: block; margin: 8px auto 0; max-width: 34ch; text-wrap: balance; }
+  #ctl { margin: 20px auto 0; max-width: 34rem; }
+  #ctl label { display: block; text-align: center; font-weight: 600; color: var(--text); }
+  #ctl output { display: block; text-align: center; }
+  #flow { display: block; width: 100%; height: 48px; margin: 0; cursor: pointer; background: none; -webkit-appearance: none; appearance: none; }
+  #flow::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--surface-sunken); border: 1px solid var(--text-3); box-sizing: border-box; }
+  #flow::-moz-range-track { height: 6px; border-radius: 3px; background: var(--surface-sunken); border: 1px solid var(--text-3); box-sizing: border-box; }
+  #flow::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: -14px; border: 0; border-radius: 50%; background: var(--accent); }
+  #flow::-moz-range-thumb { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--accent); }
+  .ends { display: flex; justify-content: space-between; font-size: 15px; }
+
+  #point { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--hairline); }
+  .bo #point .big { font-family: var(--font-serif); font-weight: 600; font-size: clamp(25px, 4.4vw, 34px); line-height: 1.2;
+    letter-spacing: -.01em; color: var(--text); margin-bottom: 16px; text-wrap: balance; }
+  .bo .next { margin-top: 20px; }
+  .bo .next a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 18px; border-radius: 24px; background: var(--accent); font-size: 16px;
+    color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+  .next span { display: block; margin-top: 6px; font-size: 14px; color: var(--text-3); }
+  .bo details { border-top: 1px solid var(--hairline); }
+  #more { margin-top: 36px; }
+  .bo summary { cursor: pointer; font-weight: 600; color: var(--text); min-height: 48px; display: flex; align-items: center; gap: 10px; list-style: none; }
+  .bo summary::-webkit-details-marker { display: none; }
+  .bo summary::before { content: "+"; font-weight: 400; color: var(--accent); width: 1ch; }
+  .bo details[open] summary::before { content: "\2212"; }
+  .bo details ul { list-style: disc; display: block; margin: 0 0 16px; padding-left: 1.3em; }
+  .bo details li { margin-bottom: 8px; max-width: 60ch; font-size: 16px; }
+  .bo-foot { padding-top: 16px; border-top: 1px solid var(--hairline); font-size: 14px; color: var(--text-3); }
+  .bo-foot p { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<main role="main" class="bo">
+/*HEADER*/
+
+<h1>Every car that goes by makes leaving your driveway riskier</h1>
+
+<div id="scene">
+  <svg id="dia" role="img" aria-label="A street from above. Your car is backing out past a parked car, and cars go by. They turn red where you can't see them and they're too close to stop."></svg>
+  <button type="button" id="play">Pause</button>
+</div>
+
+<div id="odds" aria-live="polite"><b></b><span>times you back out past a parked car, a car you can't see has to brake hard or swerve</span></div>
+
+<div id="ctl">
+  <label for="flow">How often does a car pass your house?</label>
+  <output for="flow"></output>
+  <input type="range" id="flow" min="0" max="4" step="1" value="2">
+  <div class="ends" aria-hidden="true"><span>Fewer cars</span><span>More cars</span></div>
+</div>
+
+<div id="point">
+  <p class="big">Your neighbors are backing out, too.</p>
+  <p>Some trips have to be driven. Is there one this week you could walk or bike?</p>
+  <p class="next"><a id="next" href="https://maxmautner.com/bike-islands/">See where you can get from your door&nbsp;→</a> <span>San Mateo and Burlingame</span></p>
+</div>
+
+<div id="more">
+  <details>
+    <summary>Make your own driveway safer</summary>
+    <ul>
+      <li>Stop before the sidewalk and look both ways. A hedge or fence can hide a kid until your bumper is already there.</li>
+      <li>Stop again when your bumper clears the parked car, so drivers can see you. Then creep.</li>
+      <li>Keep the space beside your driveway open, and cut back tall hedges near the sidewalk.</li>
+    </ul>
+  </details>
+  <details id="how">
+    <summary>How this is worked out</summary>
+    <ul>
+      <li>The odds come from a model of a typical street, not a measurement of yours: 25 mph traffic, 8 ft parking lanes, 12 ft travel lanes, and cars parked on both sides of your driveway. With nobody parked nearby, the odds drop to almost nothing.</li>
+      <li>You creep out at 1–2 ft per second and stop for every car you can see. The odds count cars you couldn't see that were already too close to stop when your bumper reached their lane. Speeds vary ±20%.</li>
+      <li>Stopping distance is 100 ft at 25 mph: a 1½ second reaction, then firm braking. With a car parked beside you, you can see about 14 ft up the lane.</li>
+      <li>What counts is car trips, not how many people live nearby. New neighbors who walk or bike don't add to this. Neighbors who drive do, including us.</li>
+      <li>In the drawing, cars move at 25 mph but come by 30 times as often as the slider says, so you don't have to wait.</li>
+      <li>The odds count close calls with cars, not crashes, and leave out people walking and biking. They assume speeds stay the same as traffic changes; on an emptier street, some drivers may go faster.</li>
+    </ul>
+  </details>
+</div>
+
+/*FOOTER*/
+</main>
+/*SCRIPT*/
+</body>
+</html>

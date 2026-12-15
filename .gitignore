@@ -1,0 +1,8 @@
+dist/
+.deploy/
+.deploy-changed/
+.deploy-remote.json
+__pycache__/
+.DS_Store
+# Earlier drafts, kept on this machine only
+archive/

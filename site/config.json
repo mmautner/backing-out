@@ -1,0 +1,11 @@
+{
+  "site_url": "https://maxmautner.com",
+  "base": "/backing-out/",
+  "site_css": "/assets/css/site.css",
+  "repo_url": "https://github.com/mmautner/backing-out",
+  "contact_email": "movesanmateo@gmail.com",
+  "s3_bucket": "maxmautner.com",
+  "cloudfront_distribution_id": "EXXGWO0M0CEXA",
+  "google_analytics_key": "G-P740XBJCNP",
+  "updated": "2026-12-15"
+}
