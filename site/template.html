@@ -10,7 +10,7 @@
   .bo h1 { font-family: var(--font-serif); font-weight: 600; color: var(--text); font-size: clamp(28px, 5vw, 42px);
     line-height: 1.12; letter-spacing: -.015em; margin: 0 0 18px; text-wrap: balance; }
   .bo p { margin: 0 0 12px; max-width: 60ch; }
-  .bo a { color: var(--accent); text-underline-offset: 2px; }
+  .bo > :not(header) a { color: var(--accent); text-underline-offset: 2px; }
   .bo :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
   #scene { position: relative; }
