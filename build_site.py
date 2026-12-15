@@ -1,7 +1,7 @@
 """Build the backing-out page into dist/<base>/.
 
     python3 build_site.py          # build
-    python3 build_site.py --dev    # also write a local stand-in for maxmautner.com's stylesheet
+    python3 build_site.py --dev    # local preview: no analytics, plus a stand-in for maxmautner.com's stylesheet
 
 One page: site/template.html with maxmautner.com's head, header and footer filled in, and
 site/app.js (the street, the traffic slider and the close-call model) inlined.
@@ -24,6 +24,7 @@ CFG = json.loads((SITE / "config.json").read_text())
 BASE = CFG["base"]
 OUT = DIST / BASE.strip("/")
 e = html.escape
+DEV = False  # set by --dev
 
 TITLE = "Every car that goes by makes leaving your driveway riskier"
 DESCRIPTION = ("Add cars to the street and watch the odds change. Your neighbors are backing out, too: "
@@ -47,9 +48,9 @@ HEADER = """<header role="banner">
 
 
 def analytics():
-    """The same Google Analytics tag as maxmautner.com (_includes/analytics.html in the blog)."""
+    """The same Google Analytics tag as maxmautner.com (_includes/analytics.html in the blog); left out of --dev builds."""
     key = CFG.get("google_analytics_key")
-    if not key:
+    if DEV or not key:
         return ""
     return f"""<script async src="https://www.googletagmanager.com/gtag/js?id={key}"></script>
   <script>
@@ -122,6 +123,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dev", action="store_true")
     a = ap.parse_args()
+    global DEV
+    DEV = a.dev
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)

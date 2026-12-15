@@ -127,5 +127,13 @@ $('#flow').addEventListener('change', () => track('traffic', { cars_per_hour: FL
 level = +$('#flow').value;                                  // a reload can keep the slider where it was
 build(); show(); go();
 $('#next').addEventListener('click', () => track('bike_islands_clicked'));
+for (const d of document.querySelectorAll('details')) d.addEventListener('toggle', () => { if (d.open) track('section_opened', { section: d.id }); });
+// once per visit: the button at the ending has been fully on screen for a second
+let seenTimer = 0;
+const ending = new IntersectionObserver(es => {
+  clearTimeout(seenTimer);
+  if (es[es.length - 1].isIntersecting) seenTimer = setTimeout(() => { track('ending_seen'); ending.disconnect(); }, 1000);
+}, { threshold: 1 });
+ending.observe($('#next'));
 for (const l of document.querySelectorAll('a[href="#how"]')) l.addEventListener('click', () => { $('#how').open = true; });
 }

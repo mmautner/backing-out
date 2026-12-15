@@ -18,7 +18,7 @@ Styling comes from maxmautner.com's own stylesheet (`/assets/css/site.css`) and 
 ## Local preview
 
 ```sh
-python3 build_site.py --dev          # --dev copies the built blog's stylesheet into dist/assets/css/site.css
+python3 build_site.py --dev          # --dev copies the built blog's stylesheet into dist/assets/css/site.css and leaves out analytics
 cd dist && python3 -m http.server 8765   # then open http://127.0.0.1:8765/backing-out/
 ```
 
@@ -30,6 +30,10 @@ cd dist && python3 -m http.server 8765   # then open http://127.0.0.1:8765/backi
 ```
 
 Pillow for the preview image comes from `../san-mateo-speeds/pipeline/.venv` (set `PYOG` to use another Python). Nothing is ever deleted from the bucket. The blog's `s3_website.yml` lists `^backing-out/` under `ignore_on_server`, and `_data/tools.yml` links the page from /tools/.
+
+## Analytics
+
+Google Analytics events, all prefixed `backing_out_`: `traffic` (slider released; `cars_per_hour`), `ending_seen` (the last button was on screen for a second, once per visit), `bike_islands_clicked`, `section_opened` (`section`: `safer` or `how`), `play` and `pause`.
 
 ## The model
 
