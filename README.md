@@ -36,3 +36,7 @@ Pillow for the preview image comes from `../san-mateo-speeds/pipeline/.venv` (se
 The odds come from a formula in `site/app.js`, not from measurements. The driver sees as far as the parked cars allow and keeps creeping until the view covers a typical car's stopping distance. A separate Monte Carlo simulation with the same assumptions matched the formula within about 5% (Dec. 15, 2026).
 
 A close call is a car already inside its stopping distance when your bumper enters its lane; it counts close calls, not crashes.
+
+## License
+
+MIT (see `LICENSE`), except the two fonts in `site/og/fonts/`, which keep their own SIL Open Font License.
